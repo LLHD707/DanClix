@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+historial.json
+#Esto me esta ayudando a que Git ignore los archivos que no quiero subir a mi repositorio, 
+#como los archivos de cache, los archivos de entorno virtual y el historial de comandos.
+.venv/.venv/
+.venv/

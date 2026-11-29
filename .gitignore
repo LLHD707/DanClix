@@ -6,3 +6,4 @@ historial.json
 #como los archivos de cache, los archivos de entorno virtual y el historial de comandos.
 .venv/.venv/
 .venv/
+.vscode/

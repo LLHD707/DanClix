@@ -17,11 +17,11 @@ from clima import tipo_de_clima
 CARPETA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "salidas")#2
 #2.- Todo lo que se genere se guardara en la carpeta de "salidas"
 
-def ruta(nombre_base, ciudad, extension):
+def crear_ruta(nombre_base, ciudad, extension):
     """Crea la carpeta si no existe un nombre único para el archivo"""
     os.makedirs(CARPETA, exist_ok=True)
     marca = datetime.now().strftime("%Y%m%d_%H%M%S")
-    ciudad_limpia = ciudad["Nombre"].replace(" ", "_")
+    ciudad_limpia = ciudad["nombre"].replace(" ", "_")
     return os.path.join(CARPETA, f"{nombre_base}_{ciudad_limpia}_{marca}.{extension}")
 
 def abrir(ruta): #3
@@ -49,7 +49,7 @@ def grafica_temperaturas(ciudad, dias):#4
     plt.grid(alpha=0.3)
     plt.tight_layout()
 
-    ruta = ruta("temperaturas", ciudad, "png")
+    ruta = crear_ruta("temperaturas", ciudad, "png")
     plt.savefig(ruta, dpi=150)
     plt.close()
     return ruta
@@ -63,7 +63,7 @@ def grafica_pastel(ciudad, dias): #5
     plt.title(f"Tipos de clima en {ciudad['nombre']}, {ciudad['pais']}")
     plt.tight_layout()
 
-    ruta = ruta("pastel", ciudad, "png")
+    ruta = crear_ruta("pastel", ciudad, "png")
     plt.savefig(ruta, dpi=150)
     plt.close()
     return ruta
@@ -73,7 +73,7 @@ def grafica_pastel(ciudad, dias): #5
 def exportar_excel(ciudad, dias): #6
     """Guarda la semana en un archivo de Excel"""
     wb = Workbook()
-    ws = wb.activate
+    ws = wb.active
     ws.title = "Clima semanal"
 
     ws.append(["Fecha", "Mín (°C)", "Máx (°C)", "Lluvia (mm)", "Clima"])
@@ -92,7 +92,7 @@ def exportar_excel(ciudad, dias): #6
     for columna, ancho in zip("ABCDE", (12, 10, 10, 13, 12)):
         ws.column_dimensions[columna].width = ancho
 
-    ruta = ruta("reporte", ciudad, "xlsx")
+    ruta = crear_ruta("reporte", ciudad, "xlsx")
     wb.save(ruta)
     return ruta
 

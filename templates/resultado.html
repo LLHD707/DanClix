@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>DanClix</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>{{ saludo }}, {{ nombre }}</h1>
+  <h2>{{ ciudad.nombre }}, {{ ciudad.pais }}</h2>
+
+  <table border="1" cellpadding="6">
+    <tr><th>Fecha</th><th>Mín</th><th>Máx</th><th>Lluvia</th></tr>
+    {% for d in dias %}
+    <tr>
+      <td>{{ d.fecha }}</td>
+      <td>{{ d.temp_min }}°</td>
+      <td>{{ d.temp_max }}°</td>
+      <td>{{ d.precipitacion }} mm</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <canvas id="temps" width="600" height="300"></canvas>
+  <canvas id="pastel" width="300" height="300"></canvas>
+
+  <script>
+const dias = JSON.parse('{{ dias|tojson }}');
+const conteo = JSON.parse('{{ conteo|tojson }}');
+
+    new Chart(document.getElementById("temps"), {
+      type: "line",
+      data: {
+        labels: dias.map(d => d.fecha.slice(5)),
+        datasets: [
+          {label: "Máxima", data: dias.map(d => d.temp_max), borderColor: "tomato"},
+          {label: "Mínima", data: dias.map(d => d.temp_min), borderColor: "steelblue"}
+        ]
+      }
+    });
+
+    new Chart(document.getElementById("pastel"), {
+      type: "pie",
+      data: {labels: Object.keys(conteo), datasets: [{data: Object.values(conteo)}]}
+    });
+  </script>
+
+  <p><a href="/">Nueva consulta</a></p>
+</body>
+</html>
